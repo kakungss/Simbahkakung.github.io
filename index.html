@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faiz Adiyatama</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+    }
+
+    html{
+        scroll-behavior:smooth;
+    }
+
+    body{
+        background: #f9f6f6;
+        color:#333;
+        overflow-x:hidden;
+    }
+
+    :root{
+        --youtube-red: #e63946; /* Tetap merah YouTube */
+        --soft-pink: #ffe9eb;
+        --warm-orange: #f8961e;
+        --soft-yellow: #f9c74f;
+        --olive-green: #90be6d;
+        --teal-green: #43aa8b;
+        --purple-mauve: #9d4edd;
+        --deep-purple: #7b2cbf;
+        --light-cream: #fff8e6;
+        --light-green: #f0fdf4;
+        --light-purple: #f3e8ff;
+        --dark: #2b2b2b;
+        --light: #ffffff;
+    }
+
+    /* NAVBAR */
+
+    .navbar{
+        width:100%;
+        background: #ffffff;
+        position:sticky;
+        top:0;
+        z-index:999;
+        box-shadow:0 2px 10px rgba(0,0,0,0.06);
+    }
+
+    .nav-container{
+        max-width:1200px;
+        margin:auto;
+        padding:18px 25px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+    }
+
+    .logo{
+        display:flex;
+        align-items:center;
+        gap:12px;
+    }
+
+    .logo i{
+        font-size:35px;
+        color: var(--youtube-red); /* Tetap Merah */
+    }
+
+    .logo h1{
+        color: var(--youtube-red); /* Tetap Merah */
+        font-size:40px;
+        font-weight:700;
+    }
+
+    .nav-menu{
+        display:flex;
+        list-style:none;
+        gap:30px;
+    }
+
+    .nav-menu a{
+        text-decoration:none;
+        color:var(--dark);
+        font-weight:500;
+        transition:0.3s;
+    }
+
+    .nav-menu a:hover{
+        color:var(--warm-orange); /* Warna lain saat disentuh */
+    }
+
+    .menu-toggle{
+        display:none;
+        font-size:30px;
+        cursor:pointer;
+        color:var(--dark);
+    }
+
+    /* HERO */
+
+    .hero{
+        width:100%;
+        min-height:85vh;
+        background:linear-gradient(rgba(30, 30, 30, 0.75),rgba(30, 30, 30, 0.75)),
+        url('https://i.supaimg.com/6b98173b-726b-46fa-a976-0f9054e2e3df/7d3ce487-1c1e-4824-88f6-4a7870c4a242.jpg');
+        background-size:cover;
+        background-position:center;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
+        padding:50px 20px;
+    }
+
+    .hero-content{
+        max-width:850px;
+        color:white;
+    }
+
+    .hero-content h2{
+        font-size:65px;
+        margin-bottom:20px;
+        font-weight:800;
+        color: #f9f9f9;
+    }
+
+    .hero-content p{
+        font-size:20px;
+        line-height:1.8;
+        margin-bottom:35px;
+        color: #e9e9e9;
+    }
+
+    .btn{
+        display:inline-block;
+        padding:15px 35px;
+        background: var(--youtube-red); /* Tombol Subscribe TETAP MERAH */
+        color:white;
+        border-radius:12px;
+        text-decoration:none;
+        font-size:18px;
+        font-weight:700;
+        transition:0.3s;
+        box-shadow:0 5px 15px rgba(230, 57, 70, 0.25);
+    }
+
+    .btn:hover{
+        background: #c1121f;
+        color:white;
+        transform:translateY(-4px);
+    }
+
+    /* GLOBAL */
+
+    .section{
+        padding:90px 20px;
+    }
+
+    .container{
+        max-width:1100px;
+        margin:auto;
+    }
+
+    .section-title{
+        text-align:center;
+        margin-bottom:50px;
+    }
+
+    .section-title h2{
+        font-size:58px;
+        font-weight:800;
+        position:relative;
+        display:inline-block;
+        padding-bottom:15px;
+    }
+
+    /* ABOUT */
+
+    .about-section{
+        background: var(--light-cream); /* Warna krem cerah */
+    }
+
+    .about-section .section-title h2{
+        color: var(--warm-orange); /* Warna oranye */
+    }
+
+    .about-section .section-title h2::after{
+        content:'';
+        width:120px;
+        height:5px;
+        background:var(--warm-orange);
+        position:absolute;
+        left:50%;
+        transform:translateX(-50%);
+        bottom:0;
+        border-radius:20px;
+    }
+
+    .about-wrapper{
+        max-width:900px;
+        margin:auto;
+        color:#444;
+        line-height:1.9;
+        font-size:19px;
+    }
+
+    .about-wrapper p{
+        margin-bottom:20px;
+    }
+
+    .about-banner{
+        width:100%;
+        border-radius:16px;
+        margin-top:35px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    /* GALLERY */
+
+    .gallery-section{
+        background: var(--light-green); /* Warna hijau sangat muda */
+    }
+
+    .gallery-section .section-title h2{
+        color: var(--teal-green); /* Warna hijau toska */
+    }
+
+    .gallery-section .section-title h2::after{
+        content:'';
+        width:120px;
+        height:5px;
+        background:var(--teal-green);
+        position:absolute;
+        left:50%;
+        transform:translateX(-50%);
+        bottom:0;
+        border-radius:20px;
+    }
+
+    .gallery-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+        gap:30px;
+    }
+
+    .gallery-card{
+        background:white;
+        border-radius:20px;
+        overflow:hidden;
+        box-shadow:0 5px 15px rgba(0,0,0,0.06);
+        transition:0.3s;
+        border-top: 3px solid var(--olive-green); /* Garis hijau zaitun */
+    }
+
+    .gallery-card:hover{
+        transform:translateY(-8px);
+    }
+
+    .gallery-card img{
+        width:100%;
+        display:block;
+    }
+
+    .gallery-content{
+        padding:22px;
+    }
+
+    .gallery-content h3{
+        font-size:32px;
+        margin-bottom:10px;
+        color:var(--teal-green);
+    }
+
+    .gallery-content p{
+        color:#666;
+        font-size:17px;
+        line-height:1.7;
+    }
+
+    .download-btn{
+        display:inline-block;
+        margin-top:18px;
+        padding:12px 22px;
+        background:var(--olive-green); /* Tombol hijau zaitun */
+        color:white;
+        text-decoration:none;
+        border-radius:10px;
+        font-weight:600;
+        transition:0.3s;
+    }
+
+    .download-btn:hover{
+        background:var(--teal-green);
+        transform:translateY(-3px);
+    }
+
+    /* STATS */
+
+    .stats{
+        background:var(--purple-mauve); /* Latar ungu lembut */
+        color:white;
+    }
+
+    .stats .section-title h2{
+        color: #fff;
+    }
+
+    .stats .section-title h2::after{
+        content:'';
+        width:120px;
+        height:5px;
+        background:var(--soft-yellow); /* Garis kuning cerah */
+        position:absolute;
+        left:50%;
+        transform:translateX(-50%);
+        bottom:0;
+        border-radius:20px;
+    }
+
+    .stats-grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+        gap:25px;
+        text-align:center;
+        margin-top:30px;
+    }
+
+    .stat-box{
+        padding:30px 20px;
+        background: var(--deep-purple); /* Kotak ungu tua */
+        border-radius: 12px;
+    }
+
+    .stat-box h3{
+        font-size:50px;
+        color:var(--soft-yellow); /* Angka kuning */
+        margin-bottom:10px;
+    }
+
+    .stat-box p{
+        font-size:18px;
+        color: #f1f1f1;
+    }
+
+    /* CTA */
+
+    .cta{
+        background:linear-gradient(rgba(248, 150, 30, 0.9),rgba(249, 199, 79, 0.9)), /* Gradasi oranye-kuning */
+        url('https://i.supaimg.com/6b98173b-726b-46fa-a976-0f9054e2e3df/1b4d5bf2-1545-4bbb-ad93-458a11139cd1.jpg');
+        background-size:cover;
+        background-position:center;
+        color:white;
+        text-align:center;
+        padding:100px 20px;
+    }
+
+    .cta h2{
+        font-size:55px;
+        margin-bottom:20px;
+    }
+
+    .cta p{
+        max-width:850px;
+        margin:auto;
+        line-height:1.9;
+        font-size:20px;
+        margin-bottom:35px;
+        color: #f8f8f8;
+    }
+
+    .cta .btn{
+        background: #fff;
+        color: var(--warm-orange);
+    }
+
+    .cta .btn:hover{
+        background: #fff3bf;
+        color: var(--warm-orange);
+    }
+
+    /* FOOTER */
+
+    footer{
+        background:var(--deep-purple); /* Latar bawah ungu tua */
+        color:white;
+        padding:70px 20px 25px;
+    }
+
+    .footer-grid{
+        max-width:1200px;
+        margin:auto;
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+        gap:40px;
+    }
+
+    .footer-box h3{
+        color:var(--soft-yellow); /* Judul kuning */
+        margin-bottom:20px;
+        font-size:24px;
+    }
+
+    .footer-box p,
+    .footer-box a{
+        color:#e0e0e0;
+        text-decoration:none;
+        line-height:2;
+        display:block;
+        transition: 0.3s;
+    }
+
+    .footer-box a:hover{
+        color:var(--soft-pink);
+    }
+
+    .footer-bottom{
+        text-align:center;
+        border-top:1px solid rgba(255, 255, 255, 0.1);
+        margin-top:40px;
+        padding-top:25px;
+        color:#ccc;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+        .logo h1{
+            font-size:24px;
+        }
+
+        .menu-toggle{
+            display:block;
+        }
+
+        .nav-menu{
+            position:fixed;
+            top:80px;
+            left:-100%;
+            width:100%;
+            background:white;
+            flex-direction:column;
+            padding:30px;
+            transition:0.3s;
+            box-shadow:0 5px 10px rgba(0,0,0,0.08);
+        }
+
+        .nav-menu.active{
+            left:0;
+        }
+
+        .hero-content h2{
+            font-size:42px;
+        }
+
+        .hero-content p{
+            font-size:17px;
+        }
+
+        .section-title h2{
+            font-size:42px;
+        }
+
+        .gallery-content h3{
+            font-size:25px;
+        }
+
+        .about-wrapper{
+            font-size:17px;
+        }
+
+        .cta h2{
+            font-size:40px;
+        }
+
+        .cta p{
+            font-size:17px;
+        }
+
+    }
+
+</style>
+
+</head>
+<body>
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <div class="logo">
+            <i class="fab fa-youtube"></i>
+            <h1>Faiz Adiyatama</h1>
+        </div>
+
+        <div class="menu-toggle" id="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-menu" id="nav-menu">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#gallery">Galeri</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <h2>Kakung Entertainment</h2>
+
+        <p>
+            Kakung Entertainment merupakan wadah hiburan kreatif yang menghadirkan berbagai
+            konten menarik dan menghibur. Selain memiliki channel YouTube Faiz Adiyatama,
+            kami juga menyediakan jasa edit foto, gambar, dan video dengan hasil kreatif dan berkualitas.
+        </p>
+
+        <a href="https://youtube.com/@adiyatama?si=GLDYe3zzXfMuaguD" class="btn">
+            <i class="fab fa-youtube"></i> Subscribe Sekarang
+        </a>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about-section" id="about">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Tentang Kami:</h2>
+        </div>
+
+        <div class="about-wrapper">
+
+            <p>
+                Halo! Saya Faiz Adiyatama, seorang content creator cilik yang lahir dan dibesarkan di Yogyakarta,
+                tepatnya di kabupaten Sleman. Saat ini channel YouTube kami telah memiliki 2K+ subscriber.
+            </p>
+
+            <p>
+                Saya membuat konten video dengan passion dan dedikasi tinggi. Tentunya dukungan dari kalian semua sangat berarti
+                untuk perkembangan channel ini ke depannya.
+            </p>
+
+            <p>
+                Saya lahir dan besar di Derah Istimewa Yogyakarta yang kaya akan budaya dan tradisi.
+                Saya sangat mencintai dunia kreatif dan senang berbagi pengalaman melalui platform lainnya.
+            </p>
+
+            <p>
+                Jangan lupa untuk like, komen, share, dan subscribe di saluran YouTube  kami!
+            </p>
+
+            <img class="about-banner"
+            src="https://i.supaimg.com/6b98173b-726b-46fa-a976-0f9054e2e3df/7cd46d08-4a1c-4a29-a3b2-399f2e14b503.png"
+            alt="Banner Faiz">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section class="section gallery-section" id="gallery">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Galeri Kami:</h2>
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-card">
+
+                <img src="https://i.supaimg.com/6b98173b-726b-46fa-a976-0f9054e2e3df/fd8d7fa4-25aa-46c7-81ed-b71c8f413882.png" alt="Gallery 1">
+
+                <div class="gallery-content">
+                    <h3>Kakung Entertainment</h3>
+                    <p>Ini adalah banner official perusahaan kami!</p>
+                </div>
+
+            </div>
+
+            <div class="gallery-card">
+
+                <img src="https://i.supaimg.com/6b98173b-726b-46fa-a976-0f9054e2e3df/c0e2e017-ac3c-4cd0-b419-24a49680f417.png" alt="Gallery 2">
+
+                <div class="gallery-content">
+                    <h3>Faiz adiyatama</h3>
+                    <p>Ini adalah banner official Saluran YouTube kami!</p>
+                </div>
+
+            </div>
+
+            <div class="gallery-card">
+
+                <img src="https://i.supaimg.com/6b98173b-726b-46fa-a976-0f9054e2e3df/1a432412-020c-424b-a06b-228fd3d832d4.jpg" alt="Gallery 3">
+
+                <div class="gallery-content">
+                    <h3>Apk mod terbaru</h3>
+                    <p>Berikut apk mod terbaru dari kami!.</p>
+
+                    <a href="https://drive.google.com/drive/folders/1JCfSZqOPibS8feEalhw4oWSYTAOT8WHJ"
+                    class="download-btn"
+                    target="_blank">
+                    <i class="fas fa-download"></i> Download Sekarang
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="section stats">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Statistik Channel</h2>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-box">
+                <h3>2K+</h3>
+                <p>Subscriber</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>50+</h3>
+                <p>Video</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>100K+</h3>
+                <p>Total Views</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>500+</h3>
+                <p>Komentar</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta" id="contact">
+
+    <div class="container">
+
+        <h2>Contact Kakung Entertainment</h2>
+
+        <p>
+            Hubungi Kakung Entertainment untuk kebutuhan editing konten agar lebih rapi,
+            menarik, dan profesional. Bisa juga untuk kerja sama dan promosi lainnya.
+        </p>
+
+        <a href="https://wa.me/6283824692223" class="btn">
+            <i class="fas fa-phone-alt"></i> Hubungi Sekarang
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div class="footer-box">
+            <h3>Faiz Adiyatama:</h3>
+            <p>
+                Faiz Adiyatama merupakan Kanal hiburan dari Kakung Entertainment dengan layanan kreatif
+                di bidang editing dan produksi konten video.
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Info Lebih Lanjut:</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Sleman, Yogyakarta</p>
+            <p><i class="fas fa-envelope"></i> faizadiyat4m4@gmail.com</p>
+            <p><i class="fas fa-phone"></i> +62 838-2469-2223</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Sosial Media:</h3>
+
+            <a href="https://youtube.com/@adiyatama?si=GLDYe3zzXfMuaguD">
+                <i class="fab fa-youtube"></i> YouTube
+            </a>
+
+            <a href="https://www.instagram.com/mbah_kakungz?igsh=emMyZXByYTM3Znhl">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+
+            <a href="https://www.tiktok.com/@mbahh_kakungzz?_r=1&_t=ZS-96RQDUpY4QO">
+                <i class="fab fa-tiktok"></i> TikTok
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2023 Faiz Adiyatama. All Rights Reserved.</p>
+    </div>
+
+</footer>
+
+<script>
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    menuToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+        });
+    });
+
+</script>
+
+</body>
+</html>
